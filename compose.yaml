@@ -1,0 +1,26 @@
+services:
+  reconciliation:
+    build: .
+    environment:
+      APP_MODULE: api.main:reconciliation_app
+    ports:
+      - "127.0.0.1:8000:8000"
+  ingestion:
+    build: .
+    environment:
+      APP_MODULE: api.main:ingestion_app
+    ports:
+      - "127.0.0.1:8001:8000"
+  authentication:
+    build: .
+    environment:
+      APP_MODULE: api.main:authentication_app
+    ports:
+      - "127.0.0.1:8002:8000"
+  postgres:
+    image: postgres:17
+    profiles: [sql]
+    environment:
+      POSTGRES_USER: trade_demo
+      POSTGRES_PASSWORD: local-demo-only
+      POSTGRES_DB: trades

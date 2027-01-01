@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trade-reconciliation
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: trade-reconciliation
+  template:
+    metadata:
+      labels:
+        app: trade-reconciliation
+    spec:
+      containers:
+        - name: api
+          image: example.invalid/trade-reconciliation:demo
+          env:
+            - name: APP_MODULE
+              value: api.main:reconciliation_app
+          ports:
+            - containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: trade-reconciliation
+spec:
+  selector:
+    app: trade-reconciliation
+  ports:
+    - port: 80
+      targetPort: 8000
